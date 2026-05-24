@@ -1,0 +1,69 @@
+plugins {
+    id 'java'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+    id 'maven-publish'
+}
+
+group 'fr.alessdevita'
+version '6.0.0'
+compileJava.options.encoding = 'UTF-8'
+
+javafx {
+    version = "17"
+    modules = [ 'javafx.controls' ]
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation fileTree(dir: 'lib', include: '*.jar')
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+
+            pom {
+                name = 'DevLibFX'
+                description = 'A JavaFX library for some features'
+                url = 'https://github.com/AlessDevita/DevLibFX'
+
+                licenses {
+                    license {
+                        name = 'GNU General Public License, Version 3 (GPL-3.0)'
+                        url = 'https://www.gnu.org/licenses/gpl-3.0.en.html'
+                    }
+                }
+
+                developers {
+                    developer {
+                        id = 'alessdevita'
+                        name = 'AlessDevita'
+                        email = 'alessdevita.ad@outlook.fr'
+                    }
+                }
+
+                scm {
+                    connection = 'scm:git:git://github.com/AlessDevita/DevLibFX.git'
+                    developerConnection = 'scm:git:ssh://github.com:AlessDevita/DevLibFX.git'
+                    url = 'https://github.com/AlessDevita/DevLibFx'
+                }
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            name = 'github'
+            url = uri("https://maven.pkg.github.com/AlessDevita/DevLibFx")
+
+            credentials {
+                username = project.findProperty("gpr.user")
+                password = project.findProperty("gpr.token")
+            }
+        }
+    }
+}
